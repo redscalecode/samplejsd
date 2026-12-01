@@ -209,8 +209,8 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
 .chart-title span { display: inline-block; padding: .7rem 2.8rem; font: 700 clamp(1.1rem, 3.4vw, 1.7rem)/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: #fff; background: linear-gradient(#25408A, #14295F); border: 2px solid #E4C77A; border-radius: 6px; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
 .swipe { display: none; text-align: center; font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }
 .chart-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid #C9B98F; background: #fff; -webkit-overflow-scrolling: touch; }
-.tariff { width: 100%; min-width: 52rem; border-collapse: separate; border-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
-.tariff th, .tariff td { padding: .8rem .5rem; border-right: 2px solid #fff; border-bottom: 2px solid #fff; }
+.tariff { width: 100%; min-width: 60rem; table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.tariff th, .tariff td { vertical-align: middle; padding: .6rem .4rem; border-right: 2px solid #fff; border-bottom: 2px solid #fff; }
 .tariff thead th { color: #fff; font: 700 1rem/1.15 var(--sans); text-transform: uppercase; letter-spacing: .02em; }
 .tariff thead th small { display: block; font-weight: 500; font-size: .78rem; text-transform: none; margin-top: .15rem; opacity: .95; }
 .h-navy { background: linear-gradient(#25408A, #14295F); }
@@ -218,12 +218,13 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
 .h-purple2 { background: #3F1D70; padding: .4rem .5rem !important; font-size: .85rem !important; }
 .h-teal { background: linear-gradient(#139084, #0B6B62); }
 .h-teal2 { background: #0A5A52; padding: .4rem .5rem !important; font-size: .85rem !important; }
-.tariff tbody td, .tariff tbody th { font-weight: 700; font-size: 1.12rem; color: #1B1B2B; }
-.tariff tbody th { text-align: left; padding-left: .6rem; min-width: 14rem; position: sticky; left: 0; z-index: 1; }
+.tariff tbody tr { height: 5.6rem; }
+.tariff tbody td, .tariff tbody th { font-weight: 700; font-size: 1.05rem; color: #1B1B2B; }
+.tariff tbody th { text-align: left; padding-left: .6rem; position: sticky; left: 0; z-index: 1; }
 .vt { display: flex; align-items: center; gap: .7rem; }
-.vt img { width: 5.2rem; height: 3.3rem; object-fit: cover; border-radius: 8px; flex: none; background: #fff; }
-.vt b { display: block; font-size: 1.12rem; }
-.vt small { display: block; font-weight: 500; font-size: .85rem; color: #333; }
+.vt img { width: 5rem; height: 3.3rem; object-fit: cover; border-radius: 8px; flex: none; background: #fff; }
+.vt b { display: block; font-size: 1.05rem; line-height: 1.2; }
+.vt small { display: block; font-weight: 500; font-size: .8rem; line-height: 1.25; color: #333; }
 .r1 th, .r1 td { background: #FBE8C8; } .r1 .vt b { color: #A6141F; }
 .r2 th, .r2 td { background: #D9EAFB; } .r2 .vt b { color: #14295F; }
 .r3 th, .r3 td { background: #E3DBF5; } .r3 .vt b { color: #14295F; }
@@ -235,7 +236,8 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
 .notes { max-width: 40rem; margin-left: auto !important; margin-right: auto !important; }
 .notes li::before { content: "\2713" !important; color: #C32030 !important; margin-right: .7rem !important; }
 @media (max-width: 899px) { .swipe { display: block; } }
-@media (min-width: 900px) { .tariff { min-width: 0; } }
+@media (min-width: 1000px) { .tariff { min-width: 0; } }
+.tariff tbody td:nth-child(2) { white-space: normal; font-size: .98rem; }
 
 /* mobile quick bar */
 .quickbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: .5rem; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: rgba(42, 7, 13, .97); }
@@ -403,6 +405,7 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
         <p class="swipe">Swipe sideways to see all columns.</p>
         <div class="chart-scroll" tabindex="0" role="region" aria-label="Vehicle tariff chart">
           <table class="tariff">
+            <colgroup><col style="width:25%"><col style="width:11%"><col style="width:10.5%"><col style="width:10.5%"><col style="width:10.5%"><col style="width:10.5%"><col style="width:7.5%"><col style="width:7%"><col style="width:8%"></colgroup>
             <thead>
               <tr>
                 <th scope="col" rowspan="2" class="h-navy">Vehicle Type</th>
@@ -418,7 +421,7 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
                 <th scope="col" class="h-teal2">AC</th><th scope="col" class="h-teal2">NON AC</th>
               </tr>
             </thead>
-            <tbody><tr class="r1"><th scope="row"><span class="vt"><img data-thumb="0" alt=""><span><b>Sedan Car</b><small>(Swift / Dzire / Similar)</small></span></span></th><td>4 + 1</td><td>₹1,800</td><td>₹1,700</td><td>₹3,500</td><td>₹3,300</td><td>₹13</td><td>₹600</td><td>₹400</td></tr><tr class="r2"><th scope="row"><span class="vt"><img data-thumb="1" alt=""><span><b>XUV Car</b><small>(6 / 7 Seater)</small></span></span></th><td>6 + 1 /<br>7 + 1</td><td>₹2,500</td><td>₹2,200</td><td>₹4,800</td><td>₹4,500</td><td>₹16</td><td>₹600</td><td>₹700</td></tr><tr class="r3"><th scope="row"><span class="vt"><img data-thumb="2" alt=""><span><b>Tempo Traveller</b><small>(14 / 17 / 21 Seater)</small></span></span></th><td>14 + 1 /<br>17 + 1 /<br>21 + 1</td><td colspan="2" class="na">100 KM package<br>not available</td><td>₹7,000</td><td>₹6,500</td><td>₹25</td><td>₹600</td><td>₹1,000</td></tr><tr class="r4"><th scope="row"><span class="vt"><img data-thumb="3" alt=""><span><b>Coach</b><small>(25 Seater)</small></span></span></th><td>25 + 1</td><td colspan="7" class="na">Available on custom quote. Send your trip details to ask for the rate.</td></tr></tbody>
+            <tbody><tr class="r1"><th scope="row"><span class="vt"><img data-thumb="0" alt=""><span><b>Sedan Car</b><small>(Swift / Dzire / Similar)</small></span></span></th><td>4 + 1</td><td>₹1,800</td><td>₹1,700</td><td>₹3,500</td><td>₹3,300</td><td>₹13</td><td>₹600</td><td>₹400</td></tr><tr class="r2"><th scope="row"><span class="vt"><img data-thumb="1" alt=""><span><b>XUV Car</b><small>(6 / 7 Seater)</small></span></span></th><td>6 / 7 + 1</td><td>₹2,500</td><td>₹2,200</td><td>₹4,800</td><td>₹4,500</td><td>₹16</td><td>₹600</td><td>₹700</td></tr><tr class="r3"><th scope="row"><span class="vt"><img data-thumb="2" alt=""><span><b>Tempo Traveller</b><small>(14 / 17 / 21 Seater)</small></span></span></th><td>14 / 17 / 21 + 1</td><td colspan="2" class="na">100 KM package<br>not available</td><td>₹7,000</td><td>₹6,500</td><td>₹25</td><td>₹600</td><td>₹1,000</td></tr><tr class="r4"><th scope="row"><span class="vt"><img data-thumb="3" alt=""><span><b>Coach</b><small>(25 Seater)</small></span></span></th><td>25 + 1</td><td colspan="7" class="na">Available on custom quote. Send your trip details to ask for the rate.</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -589,7 +592,6 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
     <div>
       <p class="name">Planning a trip?</p>
       <p style="margin-top:.75rem"><a class="btn btn-gold" href="#book">Book Now</a></p>
-      <p style="margin-top:1rem"><a href="https://wa.me/919514949525" target="_blank" rel="noopener noreferrer">WhatsApp our second number</a></p>
     </div>
   </div>
   <small>© <span id="year">2026</span> JSD 24x7 Travels, Kumbakonam</small>
