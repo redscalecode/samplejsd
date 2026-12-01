@@ -63,7 +63,7 @@ section[id] { scroll-margin-top: 5rem; }
 .header-actions { display: flex; align-items: center; gap: .6rem; }
 .header-actions .btn { min-height: 2.6rem; padding: .4rem 1.1rem; font-size: .95rem; }
 .header-actions .call, .header-actions .book-d { display: none; }
-.menu-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.6rem; padding: .4rem 1rem; font: 700 .95rem var(--sans); color: var(--maroon); background: #fff; border: 1.5px solid var(--gold); border-radius: 8px; cursor: pointer; }
+.menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.9rem; height: 2.9rem; padding: 0; font: 700 .95rem var(--sans); color: var(--maroon); background: #fff; border: 1.5px solid var(--gold); border-radius: 8px; cursor: pointer; }
 .menu-btn[aria-expanded="true"] { background: var(--maroon); color: var(--gold-light); }
 .menu-panel { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 3px solid var(--gold); box-shadow: 0 14px 24px rgba(42, 7, 13, .2); padding: .5rem 1.25rem 1.1rem; display: grid; gap: .1rem; max-width: 30rem; margin-left: auto; }
 .menu-panel[hidden] { display: none; }
@@ -277,12 +277,16 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
 .notes li::before { content: "\2713" !important; color: #C32030 !important; margin-right: .7rem !important; }
 
 /* floating contact buttons */
-.fab { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; gap: .8rem; }
-.fab a { width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); border: 2px solid var(--gold-light); transition: transform .15s; }
+.fab { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; gap: .6rem; }
+.fab a { width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); border: 2px solid var(--gold-light); transition: transform .15s; }
 .fab a:hover { transform: scale(1.07); }
 .fab .fab-call { background: linear-gradient(#6A1621, #3A0A11); color: var(--gold-light); }
 .fab .fab-wa { background: #25D366; border-color: #fff; }
-.fab svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fab .fab-wa svg { width: 1.55rem; height: 1.55rem; }
+.fab-book { position: fixed; z-index: 40; left: 1rem; right: 4.9rem; bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: 24rem; min-height: 3.3rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: .6rem; font: 700 1.1rem var(--sans); text-decoration: none; color: var(--maroon-deep); background: linear-gradient(#F1DA98, #C9A14A); border: 2px solid #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .4); transition: opacity .2s, transform .2s; }
+.fab-book svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fab-book.gone { opacity: 0; pointer-events: none; transform: translateY(12px); }
+.fab svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -299,12 +303,11 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
     <div class="header-actions">
       <a class="btn btn-ghost call" href="tel:+919597713064">Call 95977 13064</a>
       <a class="btn btn-gold book-d" href="#book">Book Now</a>
-      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>What we provide</button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu: what we provide" aria-expanded="false" aria-controls="menuPanel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
     </div>
   </div>
   <div class="gold-rule" aria-hidden="true"></div>
   <div class="menu-panel" id="menuPanel" hidden>
-    <p class="mh">What we provide</p>
     <a href="#services">Airport pick-up and drop</a>
     <a href="#temples">Temple tours and Navagraha yatra</a>
     <a href="#services">Marriage and group trips</a>
@@ -321,7 +324,7 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
     <div class="wrap">
       <div>
         <p class="eyebrow">Kumbakonam · The Temple Town</p>
-        <h1>Chant the name. We'll handle the road.</h1>
+        <h1>Travel to the temples. Return with blessings.</h1>
         <p class="lead">From Navagraha darshan to airport drops, JSD 24x7 Travels gets you there on time in a clean Sedan, XUV, Tempo Traveller or Coach, with the rate shown before you book.</p>
         <p class="tag">Safe Journey... Happy Memories...</p>
         <ul class="chips" aria-label="What we do"><li>Navagraha yatra</li><li>Airport pick-up and drop</li><li>24x7 call taxi</li><li>Family and group tours</li></ul>
@@ -627,9 +630,10 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
   <small>© <span id="year">2026</span> JSD 24x7 Travels, Kumbakonam</small>
 </footer>
 
+<a class="fab-book" id="fabBook" href="#book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg>Book Now</a>
 <div class="fab" aria-label="Quick contact">
   <a class="fab-call" href="tel:+919597713064" aria-label="Call us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
-  <a class="fab-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/919597713064?text=Hello%20JSD%2024x7%20Travels%2C%20I%20would%20like%20to%20enquire%20about%20a%20trip." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.8 8.6c.3 2.6 2.6 5 5.5 5.6l1.2-1.3-2-1-.9.6a3.5 3.5 0 0 1-1.7-1.7l.6-.9-1-2z"/></svg></a>
+  <a class="fab-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/919597713064?text=Hello%20JSD%2024x7%20Travels%2C%20I%20would%20like%20to%20enquire%20about%20a%20trip." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 </div>
 
 <script>
@@ -678,6 +682,13 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
         }
       });
     });
+  })();
+
+  /* ---------- hide floating Book button while the booking form is on screen ---------- */
+  (function () {
+    var fb = document.getElementById("fabBook"), bk = document.getElementById("book");
+    if (!fb || !bk || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (en) { fb.classList.toggle("gone", en[0].isIntersecting); }, { threshold: 0.15 }).observe(bk);
   })();
 
   /* ---------- "What we provide" menu ---------- */
