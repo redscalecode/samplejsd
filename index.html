@@ -29,7 +29,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--ivory); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; padding-bottom: 4.5rem; }
+body { margin: 0; background: var(--ivory); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; padding-bottom: 0; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; margin: 0; color: var(--maroon); }
@@ -62,8 +62,15 @@ section[id] { scroll-margin-top: 5rem; }
 .nav a:hover { color: var(--maroon); }
 .header-actions { display: flex; align-items: center; gap: .6rem; }
 .header-actions .btn { min-height: 2.6rem; padding: .4rem 1.1rem; font-size: .95rem; }
-.header-actions .call { display: none; }
-@media (min-width: 860px) { .nav { display: flex; } .header-actions .call { display: inline-flex; } }
+.header-actions .call, .header-actions .book-d { display: none; }
+.menu-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.6rem; padding: .4rem 1rem; font: 700 .95rem var(--sans); color: var(--maroon); background: #fff; border: 1.5px solid var(--gold); border-radius: 8px; cursor: pointer; }
+.menu-btn[aria-expanded="true"] { background: var(--maroon); color: var(--gold-light); }
+.menu-panel { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 3px solid var(--gold); box-shadow: 0 14px 24px rgba(42, 7, 13, .2); padding: .5rem 1.25rem 1.1rem; display: grid; gap: .1rem; max-width: 30rem; margin-left: auto; }
+.menu-panel[hidden] { display: none; }
+.menu-panel .mh { font: 400 1.1rem var(--serif); color: var(--gold); padding: .5rem 0; letter-spacing: .06em; text-transform: uppercase; }
+.menu-panel a:not(.btn) { padding: .7rem 0; text-decoration: none; font-weight: 600; color: var(--maroon); border-bottom: 1px solid var(--line); }
+.menu-panel .btn { margin-top: .8rem; }
+@media (min-width: 860px) { .nav { display: flex; } .header-actions .call, .header-actions .book-d { display: inline-flex; } .menu-btn, .menu-panel { display: none !important; } }
 
 /* ---------- hero ---------- */
 .hero { background: var(--temple); background-color: var(--maroon-deep); color: var(--ivory); }
@@ -75,7 +82,8 @@ section[id] { scroll-margin-top: 5rem; }
 .eyebrow { font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light); }
 .hero h1 { color: var(--ivory); font-size: clamp(2rem, 5vw, 3.3rem); max-width: 20ch; margin-top: 1rem; }
 .hero p.lead { margin-top: 1.25rem; max-width: 34rem; color: rgba(251, 248, 241, .8); font-size: 1.1rem; }
-.hero .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.hero .cta { display: flex; flex-direction: column; gap: .75rem; margin-top: 2rem; max-width: 34rem; }
+.hero .cta .btn { width: 100%; min-height: 3.4rem; font-size: 1.1rem; }
 .hero .phones { margin-top: 2rem; color: rgba(251, 248, 241, .75); font-size: .98rem; }
 .hero .phones a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
 
@@ -134,30 +142,39 @@ section[id] { scroll-margin-top: 5rem; }
   .vehicle:nth-of-type(even) .media { order: 2; }
 }
 
-.tariff { width: 100%; min-width: 46rem; table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
-.tariff col.c-g { width: 6.5rem; } .tariff col.c-t { width: 6.5rem; }
-.tariff th, .tariff td { padding: .75rem .5rem; vertical-align: middle; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 1.05rem; }
+.tariff { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; font-variant-numeric: tabular-nums; }
+.tariff col.c-l { width: 22%; }
+.tariff th, .tariff td { padding: .7rem .4rem; vertical-align: middle; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 1.05rem; }
 .tariff tr > :last-child { border-right: 0; }
-.tariff thead th { background: linear-gradient(#6A1621, #3A0A11); color: var(--gold-light); border-color: rgba(228, 199, 122, .35); font-weight: 400; padding: 1rem .5rem; }
-.tariff thead .corner span { font: 400 1.1rem var(--serif); letter-spacing: .12em; text-transform: uppercase; }
-.vh img { width: 6.2rem; height: 3.9rem; object-fit: cover; border-radius: 8px; margin: 0 auto .5rem; border: 2px solid var(--gold-light); background: #fff; }
+.tariff thead th { background: linear-gradient(#6A1621, #3A0A11); color: var(--gold-light); border-color: rgba(228, 199, 122, .35); font-weight: 400; padding: 1rem .4rem; }
+.tariff .corner { font: 400 1.05rem var(--serif); letter-spacing: .1em; text-transform: uppercase; }
+.vh img { width: 6rem; height: 3.8rem; object-fit: cover; border-radius: 8px; margin: 0 auto .5rem; border: 2px solid var(--gold-light); background: #fff; }
 .vh b { display: block; font: 400 1.2rem/1.2 var(--serif); color: #fff; }
 .vh small { display: block; font-size: .8rem; color: var(--gold-light); margin-top: .15rem; }
-.tariff tbody td { font-weight: 700; color: var(--maroon-deep); height: 3.6rem; }
+.tariff tbody td { font-weight: 700; color: var(--maroon-deep); height: 3.4rem; }
 .tariff tbody tr:nth-child(even) td, .tariff tbody tr:nth-child(even) .lt { background: #FCF6E6; }
-.tariff .lt { text-align: left; padding-left: .9rem; font-weight: 600; color: var(--maroon); background: #fff; }
+.tariff .lt { text-align: left; padding-left: .9rem; font-weight: 600; color: var(--maroon); background: #fff; line-height: 1.25; }
 .tariff .lt small { display: block; font-weight: 400; font-size: .78rem; color: var(--muted); }
-.tariff .grp { background: var(--sandal); color: var(--maroon); font: 400 1.15rem/1.15 var(--serif); }
-.tariff .grp small { display: block; font: 500 .78rem var(--sans); color: var(--muted); margin-top: .2rem; }
-.tariff tr.seat td { background: #FBE9C0 !important; } .tariff tr.seat .lt { background: #FBE9C0 !important; }
+.tariff tr.seat td, .tariff tr.seat .lt { background: #FBE9C0 !important; }
 .tariff td.na { font-weight: 500; color: var(--muted); background: #F4ECD8 !important; font-size: .95rem; }
-.tariff td.quote { background: linear-gradient(#FFF8E4, #F6E6B8) !important; padding: 1rem .8rem; }
-.tariff td.quote span { display: block; font: 400 1.35rem/1.2 var(--serif); color: var(--maroon); }
+.tariff td.quote { background: linear-gradient(#FFF8E4, #F6E6B8) !important; padding: 1rem .6rem; }
+.tariff td.quote span { display: block; font: 400 1.3rem/1.2 var(--serif); color: var(--maroon); }
 .tariff td.quote small { display: block; font: 500 .85rem/1.4 var(--sans); color: var(--muted); margin: .5rem 0 1rem; }
-.tariff tfoot td { border-bottom: 0; background: var(--sandal); padding: .8rem .5rem; }
-.tariff tfoot .btn { min-height: 2.6rem; padding: .4rem 1rem; width: 100%; }
-.tariff tbody th.lt, .tariff tbody td:first-child { position: static; }
-@media (max-width: 899px) { .tariff { min-width: 40rem; } .tariff col.c-g, .tariff col.c-t { width: 4.6rem; } .tariff th, .tariff td { font-size: .95rem; padding: .6rem .3rem; } .tariff .lt { padding-left: .5rem; } .tariff .grp { font-size: 1rem; } .vh img { width: 5rem; height: 3.2rem; } .tariff th.lt, .tariff th.grp { position: sticky; left: 0; z-index: 1; } }
+.tariff tfoot td { border-bottom: 0; background: var(--sandal); padding: .7rem .4rem; }
+.tariff tfoot .btn { min-height: 2.6rem; padding: .4rem .5rem; width: 100%; }
+@media (max-width: 640px) {
+  .tariff col.c-l { width: 24%; }
+  .tariff th, .tariff td { padding: .45rem .15rem; font-size: .78rem; }
+  .tariff thead th { padding: .6rem .1rem; }
+  .tariff .corner { font-size: .7rem; letter-spacing: .04em; }
+  .vh img { width: 2.8rem; height: 1.8rem; margin-bottom: .3rem; border-width: 1px; border-radius: 5px; }
+  .vh b { font-size: .8rem; } .vh small { font-size: .62rem; line-height: 1.15; }
+  .tariff .lt { padding-left: .35rem; font-size: .74rem; } .tariff .lt small { font-size: .62rem; }
+  .tariff tbody td { height: 3rem; }
+  .tariff td.na { font-size: .7rem; } .tariff td.quote { padding: .4rem .2rem; }
+  .tariff td.quote span { font-size: .85rem; } .tariff td.quote small { font-size: .62rem; margin: .3rem 0 .5rem; }
+  .tariff td.quote .btn, .tariff tfoot .btn { min-height: 2rem; padding: .2rem .1rem; font-size: .72rem; border-radius: 6px; }
+}
 .notes { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; gap: .35rem; color: var(--muted); font-size: .95rem; }
 .notes li::before { content: "·"; color: var(--gold); font-weight: 700; margin-right: .6rem; }
 
@@ -167,27 +184,32 @@ section[id] { scroll-margin-top: 5rem; }
 .steps { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; margin: 0 0 1.75rem; counter-reset: st; color: var(--maroon); font-weight: 600; }
 .steps li { counter-increment: st; display: flex; align-items: center; gap: .5rem; }
 .steps li::before { content: counter(st); width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(#EAD08A, #C9A14A); color: var(--maroon-deep); font-size: .9rem; }
-.rtabs { display: grid; gap: .75rem; grid-template-columns: 1fr; }
-@media (min-width: 700px) { .rtabs { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .rtabs { grid-template-columns: repeat(4, 1fr); } }
-.rt { font: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; align-items: center; padding: 1rem; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--maroon); position: relative; transition: border-color .15s, box-shadow .15s, transform .15s; }
-.rt:hover { border-color: var(--gold); transform: translateY(-2px); }
+.routes { max-width: 46rem; margin: 0 auto; display: grid; gap: .9rem; }
+.route { border: 2px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.route.open { border-color: var(--gold); box-shadow: 0 10px 24px rgba(78, 15, 23, .15); }
+.rt { width: 100%; font: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: .15rem .85rem; align-items: center; padding: .9rem 1rem; border: 0; background: transparent; color: var(--maroon); }
 .rt .ico { grid-row: span 2; width: 3.2rem; height: 3.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--sandal); color: var(--maroon); }
-.rt b { display: block; font: 400 1.12rem/1.25 var(--serif); }
-.rt small { display: block; font-size: .8rem; color: var(--muted); line-height: 1.35; margin-top: .15rem; }
+.rt .tt b { display: block; font: 400 1.18rem/1.25 var(--serif); }
+.rt .tt small { display: block; font-size: .82rem; color: var(--muted); line-height: 1.35; margin-top: .1rem; }
 .rt em { grid-column: 2; font-style: normal; font-size: .78rem; font-weight: 700; color: var(--gold); letter-spacing: .04em; text-transform: uppercase; }
-.rt[aria-selected="true"] { border-color: var(--gold); background: linear-gradient(160deg, #4E0F17, #2A070D); color: var(--gold-light); box-shadow: 0 10px 24px rgba(78, 15, 23, .3); }
-.rt[aria-selected="true"] .ico { background: rgba(228, 199, 122, .15); color: var(--gold-light); }
-.rt[aria-selected="true"] small { color: rgba(251, 248, 241, .75); }
-.rt[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -11px; width: 18px; height: 18px; background: #2A070D; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: translateX(-50%) rotate(45deg); }
-@media (max-width: 999px) { .rt[aria-selected="true"]::after { display: none; } }
-.rpanels { margin-top: 1.5rem; }
-.rp { background: #fff; border: 2px solid var(--gold); border-radius: 16px; padding: 1.5rem 1.25rem 1.75rem; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px var(--line); text-align: center; }
+.rt .chev { grid-column: 3; grid-row: 1 / span 2; width: .7rem; height: .7rem; border-right: 2.5px solid var(--gold); border-bottom: 2.5px solid var(--gold); transform: rotate(45deg); transition: transform .2s; margin-right: .3rem; }
+.route.open .rt { background: linear-gradient(160deg, #4E0F17, #2A070D); color: var(--gold-light); }
+.route.open .rt .ico { background: rgba(228, 199, 122, .15); color: var(--gold-light); }
+.route.open .rt .tt small { color: rgba(251, 248, 241, .75); }
+.route.open .rt .chev { transform: rotate(-135deg); }
+.rp { padding: 1.1rem 1rem 1.4rem; text-align: center; }
 .rp[hidden] { display: none; }
-.rp h3 { font-size: 1.35rem; margin-bottom: 1.1rem; }
-.rp .stops { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-.rp .stops li { padding: .4rem .9rem; border-radius: 999px; background: var(--sandal); border: 1px solid var(--line); font-size: .92rem; color: var(--maroon-deep); }
-.rp .btn { margin: .5rem 0 0; }
+.rp-t { font: 400 1.1rem/1.3 var(--serif); color: var(--maroon); margin-bottom: .9rem; }
+.ptwo { display: grid; gap: 0; }
+@media (min-width: 700px) { .ptwo { grid-template-columns: 1fr 1fr; gap: 1rem; } }
+.ptable { width: 100%; border-collapse: collapse; text-align: left; font-size: .98rem; margin-bottom: 0; }
+.ptable thead th { background: linear-gradient(#6A1621, #3A0A11); color: var(--gold-light); font: 400 .9rem var(--serif); letter-spacing: .08em; text-transform: uppercase; padding: .55rem .8rem; }
+.ptable tbody th { width: 28%; padding: .55rem .8rem; font: 400 1.02rem var(--serif); color: var(--maroon); background: var(--sandal); text-align: left; border-bottom: 1px solid var(--line); }
+.ptwo .ptable tbody th { width: 3.5rem; text-align: center; padding: .55rem .3rem; }
+.ptable tbody td { padding: .55rem .8rem; border-bottom: 1px solid var(--line); color: var(--ink); }
+.ptable tbody tr:nth-child(even) td { background: #FCF6E6; }
+.ptable tbody tr:last-child .rahu-row { font-weight: 700; }
+.rp .btn { margin: 1.3rem 0 0; width: 100%; max-width: 22rem; }
 /* temples */
 
 .grid9 { list-style: none; margin: 0 auto 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; max-width: 32rem; }
@@ -248,18 +270,19 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
 .chart-title { text-align: center; margin: 0 0 1.25rem; }
 .chart-title span { display: inline-block; padding: .7rem 2.8rem; font: 400 clamp(1.3rem, 3.6vw, 1.9rem)/1.2 var(--serif); letter-spacing: .06em; color: var(--gold-light); background: linear-gradient(#6A1621, #3A0A11); border: 2px solid var(--gold-light); border-radius: 6px; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
 .swipe { display: none; text-align: center; font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }
-.chart-scroll { overflow-x: auto; border-radius: 14px; border: 2px solid var(--gold); background: #fff; box-shadow: 0 10px 30px rgba(78, 15, 23, .12), inset 0 0 0 4px #fff, inset 0 0 0 5px var(--line); -webkit-overflow-scrolling: touch; }
+.chart-box { border-radius: 14px; border: 2px solid var(--gold); background: #fff; overflow: hidden; box-shadow: 0 10px 30px rgba(78, 15, 23, .12); }
 .notes-title { text-align: center; margin: 3rem 0 1rem; }
 .notes-title span { display: inline-block; padding: .35rem 2rem; color: #fff; background: linear-gradient(#C32030, #8E1220); font: 700 1.1rem var(--sans); letter-spacing: .03em; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%); }
 .notes { max-width: 40rem; margin-left: auto !important; margin-right: auto !important; }
 .notes li::before { content: "\2713" !important; color: #C32030 !important; margin-right: .7rem !important; }
-@media (max-width: 899px) { .swipe { display: block; } }
 
-/* mobile quick bar */
-.quickbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: .5rem; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: rgba(42, 7, 13, .97); }
-.quickbar .btn { min-height: 2.9rem; padding: .4rem .5rem; font-size: .95rem; gap: .45rem; }
-.quickbar svg { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (min-width: 900px) { .quickbar { display: none; } body { padding-bottom: 0; } }
+/* floating contact buttons */
+.fab { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; gap: .8rem; }
+.fab a { width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); border: 2px solid var(--gold-light); transition: transform .15s; }
+.fab a:hover { transform: scale(1.07); }
+.fab .fab-call { background: linear-gradient(#6A1621, #3A0A11); color: var(--gold-light); }
+.fab .fab-wa { background: #25D366; border-color: #fff; }
+.fab svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -275,10 +298,22 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
     </nav>
     <div class="header-actions">
       <a class="btn btn-ghost call" href="tel:+919597713064">Call 95977 13064</a>
-      <a class="btn btn-gold" href="#book">Book Now</a>
+      <a class="btn btn-gold book-d" href="#book">Book Now</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>What we provide</button>
     </div>
   </div>
   <div class="gold-rule" aria-hidden="true"></div>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <p class="mh">What we provide</p>
+    <a href="#services">Airport pick-up and drop</a>
+    <a href="#temples">Temple tours and Navagraha yatra</a>
+    <a href="#services">Marriage and group trips</a>
+    <a href="#services">Medical support trips</a>
+    <a href="#services">Hill station and outstation tours</a>
+    <a href="#services">Hourly and local packages</a>
+    <a href="#fleet">Fleet and tariff</a>
+    <a class="btn btn-gold" href="#book">Book now</a>
+  </div>
 </header>
 
 <main id="top">
@@ -286,8 +321,8 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
     <div class="wrap">
       <div>
         <p class="eyebrow">Kumbakonam · The Temple Town</p>
-        <h1>Seven temples a day. One driver you can trust.</h1>
-        <p class="lead">Walk into the Navagraha temples without worrying about the road. JSD 24x7 Travels takes you to every darshan, to the airport and back, in a clean Sedan, XUV, Tempo Traveller or Coach, at a rate you see before you book.</p>
+        <h1>Chant the name. We'll handle the road.</h1>
+        <p class="lead">From Navagraha darshan to airport drops, JSD 24x7 Travels gets you there on time in a clean Sedan, XUV, Tempo Traveller or Coach, with the rate shown before you book.</p>
         <p class="tag">Safe Journey... Happy Memories...</p>
         <ul class="chips" aria-label="What we do"><li>Navagraha yatra</li><li>Airport pick-up and drop</li><li>24x7 call taxi</li><li>Family and group tours</li></ul>
         <div class="cta">
@@ -301,22 +336,34 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
 <rect x="0" y="440" width="600" height="3" fill="#3A2226"/>
 <rect x="0" y="497" width="600" height="3" fill="#8E2A22"/>
 <path d="M0 464H600" stroke="#E4C77A" stroke-opacity=".7" stroke-width="2" stroke-dasharray="16 12"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur=".5s" repeatCount="indefinite"/></path>
-<g><g transform="translate(0 491) scale(1.6)">
-<ellipse cx="0" cy="1" rx="30" ry="2.6" fill="#000" opacity=".4"/>
-<path d="M28 -11 L66 -16 L66 -4 Z" fill="#FFF1B8" opacity=".13"/>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -.6;0 0" dur=".45s" repeatCount="indefinite"/>
-<path d="M-28 -6V-10Q-28 -12 -25 -12.500L-17 -13.500L-11 -20Q-9.500 -22 -7 -22H11Q14 -22 16 -19.500L21 -13.500L26 -12Q28 -11 28 -8V-6Z" fill="#FBF6EA" stroke="#C9A14A" stroke-width=".8"/>
-<path d="M-9.500 -13.500L-5.500 -19.500Q-5 -20 -4 -20H-1V-13.500Z" fill="#26364A"/>
-<path d="M2 -20H10.500Q12 -20 13 -18.500L16.500 -13.500H2Z" fill="#26364A"/>
-<path d="M-8.500 -18.500L-6.500 -18.500" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/>
-<path d="M-1 -20V-7M-27 -9.500H27" stroke="#C9A14A" stroke-width=".5" fill="none"/>
-<rect x="-3" y="-25" width="9" height="3" rx="1" fill="#E4C77A" stroke="#A8832F" stroke-width=".5"/>
-<rect x="-28" y="-10.500" width="2.200" height="3.200" rx=".6" fill="#B3261E"/>
-<rect x="25.500" y="-11.500" width="2.500" height="2.400" rx=".6" fill="#FFF1B8"/>
-<rect x="24.500" y="-8" width="3.500" height="2.200" fill="#4E0F17"/>
+<g><g transform="translate(0 492) scale(.72)">
+<defs>
+<linearGradient id="cb" x1="0" y1="-54" x2="0" y2="-8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EEF0F4"/><stop offset="1" stop-color="#B9BFCA"/></linearGradient>
+<linearGradient id="cg" x1="0" y1="-52" x2="0" y2="-36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#53647A"/><stop offset="1" stop-color="#1B2430"/></linearGradient>
+<radialGradient id="rim" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#F4F5F7"/><stop offset="1" stop-color="#7F8591"/></radialGradient>
+<radialGradient id="hl" cx="0" cy="0" r="1"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF1B8" stop-opacity=".35"/><stop offset="1" stop-color="#FFF1B8" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="0" cy="1" rx="100" ry="5" fill="#000" opacity=".5"/>
+<path d="M92 -29L190 -40L190 -12L92 -22Z" fill="url(#beam)"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -.7;0 0;0 -.4;0 0" dur=".6s" repeatCount="indefinite"/>
+<path d="M-94 -10L-95 -26C-95 -31 -92 -33 -86 -34L-62 -35C-56 -36 -48 -46 -40 -51C-37 -53 -34 -53 -28 -53L10 -53C16 -53 20 -51 26 -46L44 -36C50 -35 58 -34 78 -32C88 -31 94 -28 95 -22L95 -10L75.500 -10A18 18 0 0 0 40.500 -10L-40.500 -10A18 18 0 0 0 -75.500 -10Z" fill="url(#cb)" stroke="#9CA3B0" stroke-width=".9"/>
+<path d="M-58 -37C-52 -38 -46 -46 -39 -50L-30 -51L-3 -51L-3 -37Z" fill="url(#cg)"/>
+<path d="M3 -51L10 -51C15 -51 18 -49 23 -45L37 -37L3 -37Z" fill="url(#cg)"/>
+<path d="M-40 -50L-30 -51L-22 -51L-34 -37L-48 -37Z M6 -51L12 -51L22 -44L10 -37L0 -37Z" fill="#fff" opacity=".18"/>
+<path d="M-93 -34L84 -32" stroke="#C9CED8" stroke-width="1.2" fill="none"/>
+<path d="M-31 -37L-31 -12M3 -37L3 -11M35 -36L35 -12" stroke="#A9AFBB" stroke-width=".8" fill="none"/>
+<rect x="-26" y="-33" width="9" height="2" rx="1" fill="#8A909C"/><rect x="8" y="-33" width="9" height="2" rx="1" fill="#8A909C"/>
+<path d="M22 -42L33 -42L35 -38L24 -38Z" fill="#E9ECF1" stroke="#9CA3B0" stroke-width=".6"/>
+<path d="M-75 -12H-41M41 -12H76" stroke="#3A3F48" stroke-width="3" stroke-linecap="round"/>
+<path d="M-95 -28L-90 -30L-90 -22L-95 -22Z" fill="#C8242B"/><rect x="-95" y="-21" width="4" height="3" fill="#F2A33A"/>
+<path d="M92 -31L96 -28L96 -24L84 -27Z" fill="#FFFBE0" stroke="#C9A14A" stroke-width=".5"/><circle cx="92" cy="-27" r="14" fill="url(#hl)" opacity=".7"/>
+<path d="M82 -19L95 -19L95 -13L80 -14Z" fill="#2B2F37"/>
+<path d="M-60 -31C-20 -33 30 -32 80 -29" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" fill="none"/>
+<path d="M-86 -33C-86 -32 -95 -30 -95 -26" stroke="#8E2A22" stroke-width="0" fill="none"/>
 </g>
-<g transform="translate(-16 -5.200)"><circle r="5.600" fill="#1E1416"/><circle r="3.200" fill="#CBB27A"/><path d="M-3 0H3M0 -3V3" stroke="#6B4F1E" stroke-width=".9"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".55s" repeatCount="indefinite"/></path></g>
-<g transform="translate(15 -5.200)"><circle r="5.600" fill="#1E1416"/><circle r="3.200" fill="#CBB27A"/><path d="M-3 0H3M0 -3V3" stroke="#6B4F1E" stroke-width=".9"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".55s" repeatCount="indefinite"/></path></g>
+<g transform="translate(-58 -14.500)"><circle r="14.500" fill="#17171B"/><circle r="10.500" fill="#2A2B31"/><circle r="9" fill="url(#rim)"/><g><path d="M0 -8.500L2 -2.500L8 -2.600L3.200 1.200L5 7L0 3.500L-5 7L-3.200 1.200L-8 -2.600L-2 -2.500Z" fill="#59606C"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".5s" repeatCount="indefinite"/></g><circle r="2.500" fill="#2A2B31"/></g>
+<g transform="translate(58 -14.500)"><circle r="14.500" fill="#17171B"/><circle r="10.500" fill="#2A2B31"/><circle r="9" fill="url(#rim)"/><g><path d="M0 -8.500L2 -2.500L8 -2.600L3.200 1.200L5 7L0 3.500L-5 7L-3.200 1.200L-8 -2.600L-2 -2.500Z" fill="#59606C"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".5s" repeatCount="indefinite"/></g><circle r="2.500" fill="#2A2B31"/></g>
 </g>
 <animateMotion dur="13s" repeatCount="indefinite" path="M-100 0L700 0" calcMode="linear"/>
 </g>
@@ -419,22 +466,12 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
       </article>
       <div class="chart">
         <h3 class="chart-title"><span>Vehicle Tariff Chart</span></h3>
-        <p class="swipe">Swipe sideways to see all columns.</p>
-        <div class="chart-scroll" tabindex="0" role="region" aria-label="Vehicle tariff chart">
+        <div class="chart-box">
           <table class="tariff">
-            <colgroup><col class="c-g"><col class="c-t"><col><col><col><col></colgroup>
-            <thead><tr><th scope="col" colspan="2" class="corner"><span>Package</span></th><th scope="col" class="vh v0"><img data-thumb="0" alt=""><b>Sedan</b><small>Swift / Dzire</small></th><th scope="col" class="vh v1"><img data-thumb="1" alt=""><b>XUV</b><small>6 / 7 seater</small></th><th scope="col" class="vh v2"><img data-thumb="2" alt=""><b>Tempo Traveller</b><small>14 / 17 / 21 seater</small></th><th scope="col" class="vh v3"><img data-thumb="3" alt=""><b>Coach</b><small>25 seater</small></th></tr></thead>
-            <tbody>
-              <tr class="seat"><th scope="row" colspan="2" class="lt">Seating</th><td>4 + 1</td><td>6 / 7 + 1</td><td>14 / 17 / 21 + 1</td><td rowspan="8" class="quote"><span>Custom quote</span><small>Rates depend on your route and days. Send trip details to get the price.</small><a class="btn btn-gold" href="#book" data-vehicle="Coach (25+1)">Ask for rate</a></td></tr>
-              <tr><th scope="rowgroup" rowspan="2" class="grp">100 KM<small>6 Hours</small></th><th scope="row" class="lt">A/C</th><td>₹1,800</td><td>₹2,500</td><td rowspan="2" class="na">Not available</td></tr>
-              <tr><th scope="row" class="lt">Non A/C</th><td>₹1,700</td><td>₹2,200</td></tr>
-              <tr><th scope="rowgroup" rowspan="2" class="grp">200 KM<small>12 Hours</small></th><th scope="row" class="lt">A/C</th><td>₹3,500</td><td>₹4,800</td><td>₹7,000</td></tr>
-              <tr><th scope="row" class="lt">Non A/C</th><td>₹3,300</td><td>₹4,500</td><td>₹6,500</td></tr>
-              <tr class="ex"><th scope="row" colspan="2" class="lt">Extra KM<small>per km</small></th><td>₹13</td><td>₹16</td><td>₹25</td></tr>
-              <tr class="ex"><th scope="row" colspan="2" class="lt">Driver bata<small>per day</small></th><td>₹600</td><td>₹600</td><td>₹600</td></tr>
-              <tr class="ex"><th scope="row" colspan="2" class="lt">Permit charge</th><td>₹400</td><td>₹700</td><td>₹1,000</td></tr>
-            </tbody>
-            <tfoot><tr><td colspan="2"></td><td><a class="btn btn-ghost" href="#book" data-vehicle="Sedan (4+1)">Book</a></td><td><a class="btn btn-ghost" href="#book" data-vehicle="XUV (6+1 / 7+1)">Book</a></td><td><a class="btn btn-ghost" href="#book" data-vehicle="Tempo Traveller (14+1 / 17+1 / 21+1)">Book</a></td><td><a class="btn btn-ghost" href="#book" data-vehicle="Coach (25+1)">Book</a></td></tr></tfoot>
+            <colgroup><col class="c-l"><col><col><col><col></colgroup>
+            <thead><tr><th scope="col" class="corner">Package</th><th scope="col" class="vh"><img data-thumb="0" alt=""><b>Sedan</b><small>Swift / Dzire</small></th><th scope="col" class="vh"><img data-thumb="1" alt=""><b>XUV</b><small>6 / 7 seater</small></th><th scope="col" class="vh"><img data-thumb="2" alt=""><b>Tempo</b><small>Traveller</small></th><th scope="col" class="vh"><img data-thumb="3" alt=""><b>Coach</b><small>25 seater</small></th></tr></thead>
+            <tbody><tr class="seat"><th scope="row" class="lt">Seating</th><td>4 + 1</td><td>6 / 7 + 1</td><td>14 / 17 / 21 + 1</td><td>25 + 1</td></tr><tr class=""><th scope="row" class="lt">100 KM A/C<small>6 hours</small></th><td>₹1,800</td><td>₹2,500</td><td rowspan="2" class="na">Not available</td><td rowspan="7" class="quote"><span>Custom quote</span><small>Send trip details to get the rate.</small><a class="btn btn-gold" href="#book" data-vehicle="Coach (25+1)">Ask</a></td></tr><tr class=""><th scope="row" class="lt">100 KM Non A/C<small>6 hours</small></th><td>₹1,700</td><td>₹2,200</td></tr><tr class=""><th scope="row" class="lt">200 KM A/C<small>12 hours</small></th><td>₹3,500</td><td>₹4,800</td><td>₹7,000</td></tr><tr class=""><th scope="row" class="lt">200 KM Non A/C<small>12 hours</small></th><td>₹3,300</td><td>₹4,500</td><td>₹6,500</td></tr><tr class=""><th scope="row" class="lt">Extra KM<small>per km</small></th><td>₹13</td><td>₹16</td><td>₹25</td></tr><tr class=""><th scope="row" class="lt">Driver bata<small>per day</small></th><td>₹600</td><td>₹600</td><td>₹600</td></tr><tr class=""><th scope="row" class="lt">Permit</th><td>₹400</td><td>₹700</td><td>₹1,000</td></tr></tbody>
+            <tfoot><tr><td></td><td><a class="btn btn-ghost" href="#book" data-vehicle="Sedan (4+1)">Book</a></td><td><a class="btn btn-ghost" href="#book" data-vehicle="XUV (6+1 / 7+1)">Book</a></td><td><a class="btn btn-ghost" href="#book" data-vehicle="Tempo Traveller (14+1 / 17+1 / 21+1)">Book</a></td><td><a class="btn btn-ghost" href="#book" data-vehicle="Coach (25+1)">Book</a></td></tr></tfoot>
           </table>
         </div>
       </div>
@@ -453,17 +490,10 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
       <div class="section-head">
         <h2>Popular temple routes</h2>
         <hr class="rule">
-        <p>Tap a route to see its temples. To change or combine stops, say so in the booking notes.</p>
+        <p>Tap a route to see its temples and places. To change or combine stops, say so in the booking notes.</p>
       </div>
-      <ol class="steps" aria-label="How it works"><li>Pick a route</li><li>See the temples</li><li>Book in one tap</li></ol>
-      <div class="routes">
-        <div class="rtabs" role="tablist" aria-label="Choose a temple route"><button type="button" role="tab" class="rt" id="rt0" aria-selected="true" aria-controls="rp0" tabindex="0"><span class="ico"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 42h32M12 42V32h24v10M16 32V24h16v8M20 24V17h8v7M24 17v-6M22 11h4"/><path d="M24 11l-2-3M24 11l2-3" /></svg></span><span class="tt"><b>Navagraha and Rahu</b><small>Nine planetary temples</small></span><em>9 temples</em></button><button type="button" role="tab" class="rt" id="rt1" aria-selected="false" aria-controls="rp1" tabindex="-1"><span class="ico"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 42h32M12 42V32h24v10M16 32V24h16v8M20 24V17h8v7M24 17v-6M22 11h4"/><path d="M24 11l-2-3M24 11l2-3" /></svg></span><span class="tt"><b>Thanjavur route</b><small>Darasuram, Swamimalai, Nathan Kovil</small></span><em>12 stops</em></button><button type="button" role="tab" class="rt" id="rt2" aria-selected="false" aria-controls="rp2" tabindex="-1"><span class="ico"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 42h32M12 42V32h24v10M16 32V24h16v8M20 24V17h8v7M24 17v-6M22 11h4"/><path d="M24 11l-2-3M24 11l2-3" /></svg></span><span class="tt"><b>Mayiladuthurai and Chidambaram</b><small>Suriyanar Kovil, Kanjanur, Vaitheeswaran</small></span><em>17 stops</em></button><button type="button" role="tab" class="rt" id="rt3" aria-selected="false" aria-controls="rp3" tabindex="-1"><span class="ico"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 42h32M12 42V32h24v10M16 32V24h16v8M20 24V17h8v7M24 17v-6M22 11h4"/><path d="M24 11l-2-3M24 11l2-3" /></svg></span><span class="tt"><b>Mannargudi, Nagapattinam, Karaikal</b><small>Oppiliappan Kovil, Thirunageswaram, Thirunallar</small></span><em>20 stops</em></button></div>
-        <div class="rpanels"><div role="tabpanel" class="rp" id="rp0" aria-labelledby="rt0"><h3>Navagraha and Rahu special</h3><ul class="grid9"><li><span class="g">Budhan</span><span class="p">Thiruvenkadu</span></li><li><span class="g">Sukran</span><span class="p">Kanjanur</span></li><li><span class="g">Chandran</span><span class="p">Thingalur</span></li><li><span class="g">Guru</span><span class="p">Alangudi</span></li><li><span class="g">Sun</span><span class="p">Suriyanar Kovil</span></li><li><span class="g">Mars</span><span class="p">Vaitheeswaran Kovil</span></li><li><span class="g">Kethu</span><span class="p">Keezhaperumpallam</span></li><li><span class="g">Sani</span><span class="p">Thirunallar</span></li><li class="rahu"><span class="g">Rahu</span><span class="p">Thirunageswaram</span></li></ul>
-          <a class="btn btn-ghost" href="#book" data-trip="Temple Visit Package" data-drop="Navagraha and Rahu special">Book this route</a></div><div role="tabpanel" class="rp" id="rp1" aria-labelledby="rt1" hidden><h3>Kumbakonam to Thanjavur route</h3><ul class="stops"><li>Airavatesvara Temple, Darasuram (UNESCO)</li><li>Swamimalai (Murugan)</li><li>Patteeswaram (Durgai)</li><li>Thiruvalanchuzhi</li><li>Thirusakthimutram</li><li>Thirunalloor</li><li>Nathan Kovil (108 Divya Desam)</li><li>Papanasam</li><li>Thirukarukavoor</li><li>Thittai</li><li>Thanjavur Mariamman Kovil</li><li>Thanjavur Periya Kovil</li></ul>
-          <a class="btn btn-ghost" href="#book" data-trip="Temple Visit Package" data-drop="Kumbakonam to Thanjavur route">Book this route</a></div><div role="tabpanel" class="rp" id="rp2" aria-labelledby="rt2" hidden><h3>Kumbakonam to Mayiladuthurai and Chidambaram route</h3><ul class="stops"><li>Ammachatiram</li><li>Theperumanallur</li><li>Thirubuvanam</li><li>Thiruvidaimarudur</li><li>Govindapuram</li><li>Thirumangalakudi</li><li>Suriyanar Kovil</li><li>Kanjanur</li><li>Thirukkodikaval</li><li>Kathiramangalam</li><li>Thirumanancheri</li><li>Mayiladuthurai</li><li>Chidambaram (Natarajar)</li><li>Sirkali</li><li>Vaitheeswaran Kovil</li><li>Thiruvenkadu</li><li>Keezhaperumpallam</li></ul>
-          <a class="btn btn-ghost" href="#book" data-trip="Temple Visit Package" data-drop="Kumbakonam to Mayiladuthurai and Chidambaram route">Book this route</a></div><div role="tabpanel" class="rp" id="rp3" aria-labelledby="rt3" hidden><h3>Kumbakonam to Mannargudi, Nagapattinam and Karaikal routes</h3><ul class="stops"><li>Valangaiman</li><li>Alangudi</li><li>Poovanur</li><li>Mannargudi</li><li>Vaduvoor</li><li>Oppiliappan Kovil</li><li>Thirunageswaram</li><li>Ayyavadi</li><li>Thirupuvanam</li><li>Koothanoor</li><li>Thirumeichur</li><li>Thirunallar</li><li>Nachiyarkovil</li><li>Thirucheri</li><li>Thiruvidaimarudur</li><li>Thirukannapuram</li><li>Nagore</li><li>Sikkal</li><li>Thiruvarur</li><li>Enkan</li></ul>
-          <a class="btn btn-ghost" href="#book" data-trip="Temple Visit Package" data-drop="Kumbakonam to Mannargudi, Nagapattinam and Karaikal routes">Book this route</a></div></div>
-      </div>
+      <ol class="steps" aria-label="How it works"><li>Tap a route</li><li>See temples and places</li><li>Book in one tap</li></ol>
+      <div class="routes"><div class="route"><button type="button" class="rt" id="rt0" aria-expanded="false" aria-controls="rp0"><span class="ico"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 42h32M12 42V32h24v10M16 32V24h16v8M20 24V17h8v7M24 17v-6M22 11h4"/><path d="M24 11l-2-3M24 11l2-3" /></svg></span><span class="tt"><b>Navagraha and Rahu</b><small>Nine planetary temples</small></span><em>9 temples</em><span class="chev" aria-hidden="true"></span></button><div class="rp" id="rp0" role="region" aria-labelledby="rt0" hidden><p class="rp-t">Navagraha and Rahu special</p><table class="ptable"><thead><tr><th scope="col">Graha</th><th scope="col">Temple</th></tr></thead><tbody><tr><th scope="row">Budhan</th><td>Thiruvenkadu</td></tr><tr><th scope="row">Sukran</th><td>Kanjanur</td></tr><tr><th scope="row">Chandran</th><td>Thingalur</td></tr><tr><th scope="row">Guru</th><td>Alangudi</td></tr><tr><th scope="row">Sun</th><td>Suriyanar Kovil</td></tr><tr><th scope="row">Mars</th><td>Vaitheeswaran Kovil</td></tr><tr><th scope="row">Kethu</th><td>Keezhaperumpallam</td></tr><tr><th scope="row">Sani</th><td>Thirunallar</td></tr><tr><th scope="row">Rahu</th><td>Thirunageswaram</td></tr></tbody></table><a class="btn btn-ghost" href="#book" data-trip="Temple Visit Package" data-drop="Navagraha and Rahu special">Book this route</a></div></div><div class="route"><button type="button" class="rt" id="rt1" aria-expanded="false" aria-controls="rp1"><span class="ico"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 42h32M12 42V32h24v10M16 32V24h16v8M20 24V17h8v7M24 17v-6M22 11h4"/><path d="M24 11l-2-3M24 11l2-3" /></svg></span><span class="tt"><b>Thanjavur route</b><small>Darasuram, Swamimalai, Nathan Kovil</small></span><em>12 stops</em><span class="chev" aria-hidden="true"></span></button><div class="rp" id="rp1" role="region" aria-labelledby="rt1" hidden><p class="rp-t">Kumbakonam to Thanjavur route</p><div class="ptwo"><table class="ptable"><thead><tr><th scope="col">No.</th><th scope="col">Place</th></tr></thead><tbody><tr><th scope="row">1</th><td>Airavatesvara Temple, Darasuram (UNESCO)</td></tr><tr><th scope="row">2</th><td>Swamimalai (Murugan)</td></tr><tr><th scope="row">3</th><td>Patteeswaram (Durgai)</td></tr><tr><th scope="row">4</th><td>Thiruvalanchuzhi</td></tr><tr><th scope="row">5</th><td>Thirusakthimutram</td></tr><tr><th scope="row">6</th><td>Thirunalloor</td></tr></tbody></table><table class="ptable"><thead><tr><th scope="col">No.</th><th scope="col">Place</th></tr></thead><tbody><tr><th scope="row">7</th><td>Nathan Kovil (108 Divya Desam)</td></tr><tr><th scope="row">8</th><td>Papanasam</td></tr><tr><th scope="row">9</th><td>Thirukarukavoor</td></tr><tr><th scope="row">10</th><td>Thittai</td></tr><tr><th scope="row">11</th><td>Thanjavur Mariamman Kovil</td></tr><tr><th scope="row">12</th><td>Thanjavur Periya Kovil</td></tr></tbody></table></div><a class="btn btn-ghost" href="#book" data-trip="Temple Visit Package" data-drop="Kumbakonam to Thanjavur route">Book this route</a></div></div><div class="route"><button type="button" class="rt" id="rt2" aria-expanded="false" aria-controls="rp2"><span class="ico"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 42h32M12 42V32h24v10M16 32V24h16v8M20 24V17h8v7M24 17v-6M22 11h4"/><path d="M24 11l-2-3M24 11l2-3" /></svg></span><span class="tt"><b>Mayiladuthurai and Chidambaram</b><small>Suriyanar Kovil, Kanjanur, Vaitheeswaran</small></span><em>17 stops</em><span class="chev" aria-hidden="true"></span></button><div class="rp" id="rp2" role="region" aria-labelledby="rt2" hidden><p class="rp-t">Kumbakonam to Mayiladuthurai and Chidambaram route</p><div class="ptwo"><table class="ptable"><thead><tr><th scope="col">No.</th><th scope="col">Place</th></tr></thead><tbody><tr><th scope="row">1</th><td>Ammachatiram</td></tr><tr><th scope="row">2</th><td>Theperumanallur</td></tr><tr><th scope="row">3</th><td>Thirubuvanam</td></tr><tr><th scope="row">4</th><td>Thiruvidaimarudur</td></tr><tr><th scope="row">5</th><td>Govindapuram</td></tr><tr><th scope="row">6</th><td>Thirumangalakudi</td></tr><tr><th scope="row">7</th><td>Suriyanar Kovil</td></tr><tr><th scope="row">8</th><td>Kanjanur</td></tr><tr><th scope="row">9</th><td>Thirukkodikaval</td></tr></tbody></table><table class="ptable"><thead><tr><th scope="col">No.</th><th scope="col">Place</th></tr></thead><tbody><tr><th scope="row">10</th><td>Kathiramangalam</td></tr><tr><th scope="row">11</th><td>Thirumanancheri</td></tr><tr><th scope="row">12</th><td>Mayiladuthurai</td></tr><tr><th scope="row">13</th><td>Chidambaram (Natarajar)</td></tr><tr><th scope="row">14</th><td>Sirkali</td></tr><tr><th scope="row">15</th><td>Vaitheeswaran Kovil</td></tr><tr><th scope="row">16</th><td>Thiruvenkadu</td></tr><tr><th scope="row">17</th><td>Keezhaperumpallam</td></tr></tbody></table></div><a class="btn btn-ghost" href="#book" data-trip="Temple Visit Package" data-drop="Kumbakonam to Mayiladuthurai and Chidambaram route">Book this route</a></div></div><div class="route"><button type="button" class="rt" id="rt3" aria-expanded="false" aria-controls="rp3"><span class="ico"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 42h32M12 42V32h24v10M16 32V24h16v8M20 24V17h8v7M24 17v-6M22 11h4"/><path d="M24 11l-2-3M24 11l2-3" /></svg></span><span class="tt"><b>Mannargudi, Nagapattinam, Karaikal</b><small>Oppiliappan Kovil, Thirunageswaram, Thirunallar</small></span><em>20 stops</em><span class="chev" aria-hidden="true"></span></button><div class="rp" id="rp3" role="region" aria-labelledby="rt3" hidden><p class="rp-t">Kumbakonam to Mannargudi, Nagapattinam and Karaikal routes</p><div class="ptwo"><table class="ptable"><thead><tr><th scope="col">No.</th><th scope="col">Place</th></tr></thead><tbody><tr><th scope="row">1</th><td>Valangaiman</td></tr><tr><th scope="row">2</th><td>Alangudi</td></tr><tr><th scope="row">3</th><td>Poovanur</td></tr><tr><th scope="row">4</th><td>Mannargudi</td></tr><tr><th scope="row">5</th><td>Vaduvoor</td></tr><tr><th scope="row">6</th><td>Oppiliappan Kovil</td></tr><tr><th scope="row">7</th><td>Thirunageswaram</td></tr><tr><th scope="row">8</th><td>Ayyavadi</td></tr><tr><th scope="row">9</th><td>Thirupuvanam</td></tr><tr><th scope="row">10</th><td>Koothanoor</td></tr></tbody></table><table class="ptable"><thead><tr><th scope="col">No.</th><th scope="col">Place</th></tr></thead><tbody><tr><th scope="row">11</th><td>Thirumeichur</td></tr><tr><th scope="row">12</th><td>Thirunallar</td></tr><tr><th scope="row">13</th><td>Nachiyarkovil</td></tr><tr><th scope="row">14</th><td>Thirucheri</td></tr><tr><th scope="row">15</th><td>Thiruvidaimarudur</td></tr><tr><th scope="row">16</th><td>Thirukannapuram</td></tr><tr><th scope="row">17</th><td>Nagore</td></tr><tr><th scope="row">18</th><td>Sikkal</td></tr><tr><th scope="row">19</th><td>Thiruvarur</td></tr><tr><th scope="row">20</th><td>Enkan</td></tr></tbody></table></div><a class="btn btn-ghost" href="#book" data-trip="Temple Visit Package" data-drop="Kumbakonam to Mannargudi, Nagapattinam and Karaikal routes">Book this route</a></div></div></div>
     </div>
   </section>
 
@@ -597,11 +627,10 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
   <small>© <span id="year">2026</span> JSD 24x7 Travels, Kumbakonam</small>
 </footer>
 
-<nav class="quickbar" aria-label="Quick actions">
-  <a class="btn btn-ghost-light" href="tel:+919597713064"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
-  <a class="btn btn-ghost-light" target="_blank" rel="noopener noreferrer" href="https://wa.me/919597713064?text=Hello%20JSD%2024x7%20Travels%2C%20I%20would%20like%20to%20enquire%20about%20a%20trip."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.8 8.6c.3 2.6 2.6 5 5.5 5.6l1.2-1.3-2-1-.9.6a3.5 3.5 0 0 1-1.7-1.7l.6-.9-1-2z"/></svg>WhatsApp</a>
-  <a class="btn btn-gold" href="#book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg>Book</a>
-</nav>
+<div class="fab" aria-label="Quick contact">
+  <a class="fab-call" href="tel:+919597713064" aria-label="Call us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <a class="fab-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/919597713064?text=Hello%20JSD%2024x7%20Travels%2C%20I%20would%20like%20to%20enquire%20about%20a%20trip." aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.8 8.6c.3 2.6 2.6 5 5.5 5.6l1.2-1.3-2-1-.9.6a3.5 3.5 0 0 1-1.7-1.7l.6-.9-1-2z"/></svg></a>
+</div>
 
 <script>
 (function () {
@@ -631,26 +660,35 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
   }
 
 
-  /* ---------- Temple route chooser ---------- */
+  /* ---------- Temple routes: open in place ---------- */
   (function () {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll(".rt"));
-    function pick(i, focus) {
-      tabs.forEach(function (t, k) {
-        var on = k === i;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById("rp" + k).hidden = !on;
-      });
-      if (focus) tabs[i].focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { pick(i, false); });
-      t.addEventListener("keydown", function (e) {
-        var k = e.key, n = tabs.length;
-        if (k === "ArrowRight" || k === "ArrowDown") { e.preventDefault(); pick((i + 1) % n, true); }
-        else if (k === "ArrowLeft" || k === "ArrowUp") { e.preventDefault(); pick((i + n - 1) % n, true); }
+    var items = Array.prototype.slice.call(document.querySelectorAll(".route"));
+    items.forEach(function (it) {
+      var btn = it.querySelector(".rt"), panel = it.querySelector(".rp");
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") === "true";
+        items.forEach(function (o) {
+          o.classList.remove("open");
+          o.querySelector(".rt").setAttribute("aria-expanded", "false");
+          o.querySelector(".rp").hidden = true;
+        });
+        if (!open) {
+          it.classList.add("open"); btn.setAttribute("aria-expanded", "true"); panel.hidden = false;
+          setTimeout(function () { var y = btn.getBoundingClientRect().top - 90; if (y < 0 || y > 300) window.scrollBy({ top: y, behavior: "smooth" }); }, 30);
+        }
       });
     });
+  })();
+
+  /* ---------- "What we provide" menu ---------- */
+  (function () {
+    var btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
+    if (!btn || !panel) return;
+    function shut() { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function () { var o = panel.hidden; panel.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); });
+    panel.addEventListener("click", function (e) { if (e.target.closest("a")) shut(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) shut(); });
   })();
 
   /* ---------- Fill the form from "Book" buttons ---------- */
