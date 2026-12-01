@@ -864,7 +864,9 @@ body.book-up .fab { bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
     lastSend = Date.now();
     var url = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(message());
     showResult("Your request is not sent yet. Tap Send in WhatsApp. If WhatsApp did not open, use the button below.", url);
-    window.open(url, "_blank", "noopener,noreferrer");
+    var w = null;
+    try { w = window.open(url, "_blank"); if (w) w.opener = null; } catch (err) { w = null; }
+    if (!w) { try { window.location.href = url; } catch (err2) { /* the button below still works */ } }
   });
 
   /* ---------- Tariff chart thumbnails reuse the fleet photos ---------- */
