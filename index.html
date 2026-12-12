@@ -673,6 +673,34 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
 .vgrid .vehicle .media { order: 0 !important; }
 .vgrid .vehicle h3 { font-size: 1.4rem; margin-top: .9rem; color: var(--maroon); }
 .vgrid .vehicle .inside-btn { margin-top: .9rem; width: 100%; }
+
+/* ===== v32 realistic seats, boot, tighter spacing ===== */
+.section { padding: 2.75rem 0; }
+.section-head { margin: 0 auto 1.5rem; }
+@media (max-width: 640px) { .section { padding: 2.2rem 0; } }
+.cabin { position: relative; width: max-content; max-width: 100%; margin: .3rem auto 0; padding: 4.3rem 1rem .9rem; border: 3px solid #28325a; border-radius: 46px 46px 16px 16px; background: linear-gradient(#eef1f8, #d3d9ea); box-shadow: inset 0 0 0 3px #fff; }
+.cabin::before, .cabin::after { content: ""; position: absolute; top: 3.4rem; width: .75rem; height: 1.2rem; border-radius: .4rem; background: #28325a; }
+.cabin::before { left: -1rem; } .cabin::after { right: -1rem; }
+.cabin .ws { position: absolute; top: .55rem; left: 13%; right: 13%; height: 1.7rem; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: linear-gradient(#bcd5f4, #e6f0fc); border: 2px solid #9fb6d8; border-bottom: 0; }
+.cabin .dash { position: absolute; top: 2.45rem; left: 7%; right: 7%; height: 1.15rem; border-radius: 10px; background: #28325a; box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .12); }
+.sm .srow { grid-template-columns: repeat(var(--cols), var(--sw, 3rem)); gap: .4rem; margin-bottom: .4rem; }
+.sm .seat { position: relative; width: var(--sw, 3rem); height: calc(var(--sw, 3rem) * 1.09); padding: 0; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0; cursor: pointer; display: block; color: #fff; --sf: #4b566e; }
+.sm .seat .sv { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+.sm .seat .sc { fill: var(--sf); } .sm .seat .sb { fill: var(--sf); filter: brightness(.82); } .sm .seat .sk { fill: var(--sf); filter: brightness(.9); }
+.sm .seat .sh { fill: rgba(255, 255, 255, .22); } .sm .seat .st { stroke: rgba(255, 255, 255, .35); stroke-width: 1; stroke-dasharray: 2 2; fill: none; }
+.sm .seat b { position: absolute; left: 0; right: 0; top: 24%; text-align: center; font: 700 .85rem var(--sans); color: #fff; }
+.sm button.seat[aria-pressed="true"] { --sf: #1747C0; }
+.sm button.seat[aria-pressed="true"] .sv { filter: drop-shadow(0 0 0 #FFD23F) drop-shadow(0 0 3px #FFD23F); }
+.sm .seat.drv { --sf: #2b2f3a; cursor: default; }
+.sm .seat.drv .wh { position: absolute; left: 50%; top: -.35rem; transform: translateX(-50%); width: 1.5rem; height: 1.5rem; color: #111; }
+.sm .seat.drv .wh svg { width: 100%; height: 100%; }
+.sm .seat.drv .sv { width: 100%; height: 100%; }
+.sm .key i { border-radius: 5px; border: 0; background: #4b566e; width: 1rem; height: 1rem; }
+.sm .key i.sel { background: #1747C0; box-shadow: 0 0 0 2px #FFD23F; }
+.sm .key i.dr { background: #2b2f3a; }
+.boot { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
+.sm .cap { text-align: center; margin-top: .6rem; font-weight: 600; color: var(--maroon); }
+.inside .fine { margin-top: .8rem; font-size: .88rem; }
 </style>
 </head>
 <body>
@@ -806,7 +834,7 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
           <button type="button" class="btn btn-ghost inside-btn" data-inside="inside-0" aria-expanded="false" aria-controls="inside-0">View inside and luggage</button>
           <div class="inside" id="inside-0" hidden>
             <div class="sm" data-fallback="1"></div>
-            <p class="fine">4 passengers plus driver. Boot space is behind the rear seat. Seat layout is indicative. Tell us your passengers and bags in the booking notes and we will confirm the right vehicle.</p>
+            <p class="fine">4 passengers plus driver. Layout is a guide.</p>
           </div></div></article>
 <article class="vehicle"><div class="media">
           <div class="photo"><img id="vimg-1" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjAwIj48ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMTY2IiByeD0iMTMwIiByeT0iNyIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjE4Ii8+PHBhdGggZD0iTTI0IDE1MkwyOCAxMThRMzAgMTEwIDQwIDEwOEw5MiAxMDRMMTEwIDc0UTExNCA2NiAxMjQgNjZMMjI2IDY2UTIzOCA2NiAyNDQgNzZMMjYyIDEwNEwyODYgMTA4UTI5NiAxMTIgMjk2IDEyNEwyOTggMTUyUTI5OCAxNTggMjkyIDE1OEwzMCAxNThRMjQgMTU4IDI0IDE1MloiIGZpbGw9IiNGNEY2RkEiIHN0cm9rZT0iIzlBQTNCNSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTA0IDEwNEwxMTggNzhMMTUyIDc4TDE1MiAxMDRaIE0xNTggNzhMMTkyIDc4TDE5MiAxMDRMMTU4IDEwNFogTTE5OCA3OEwyMjggNzhRMjM0IDc4IDIzOCA4NkwyNTIgMTA0TDE5OCAxMDRaIiBmaWxsPSIjOEZCOEU4IiBzdHJva2U9IiM5QUEzQjUiLz48cGF0aCBkPSJNMTE2IDY0SDIyOCIgc3Ryb2tlPSIjNTU1QjY2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yOCAxNDBIMjk2TDI5NyAxNDhIMjdaIiBmaWxsPSIjMEEzQUE4Ii8+PHJlY3QgeD0iMjg2IiB5PSIxMTgiIHdpZHRoPSIxMCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iI0ZGRDIzRiIvPjxyZWN0IHg9IjI0IiB5PSIxMTgiIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIHJ4PSIyIiBmaWxsPSIjRTMyNjJFIi8+PHBhdGggZD0iTTE1NSAxMDRWMTU2TTE5NSAxMDRWMTU2IiBzdHJva2U9IiM5QUEzQjUiLz48Y2lyY2xlIGN4PSI4MiIgY3k9IjE1NCIgcj0iMjQiIGZpbGw9IiNFNEU4RjAiLz48Y2lyY2xlIGN4PSI4MiIgY3k9IjE1NCIgcj0iMjEiIGZpbGw9IiMyMDIzMkIiLz48Y2lyY2xlIGN4PSI4MiIgY3k9IjE1NCIgcj0iMTEuNiIgZmlsbD0iI0M1Q0JENiIvPjxjaXJjbGUgY3g9IjgyIiBjeT0iMTU0IiByPSIzLjgiIGZpbGw9IiMyMDIzMkIiLz48Y2lyY2xlIGN4PSIyNDYiIGN5PSIxNTQiIHI9IjI0IiBmaWxsPSIjRTRFOEYwIi8+PGNpcmNsZSBjeD0iMjQ2IiBjeT0iMTU0IiByPSIyMSIgZmlsbD0iIzIwMjMyQiIvPjxjaXJjbGUgY3g9IjI0NiIgY3k9IjE1NCIgcj0iMTEuNiIgZmlsbD0iI0M1Q0JENiIvPjxjaXJjbGUgY3g9IjI0NiIgY3k9IjE1NCIgcj0iMy44IiBmaWxsPSIjMjAyMzJCIi8+PC9zdmc+" alt="White XUV"></div>
@@ -814,7 +842,7 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
           <button type="button" class="btn btn-ghost inside-btn" data-inside="inside-1" aria-expanded="false" aria-controls="inside-1">View inside and luggage</button>
           <div class="inside" id="inside-1" hidden>
             <div class="sm" data-fallback="1"></div>
-            <p class="fine">7 passengers plus driver shown. The 6-seat version has two seats in the middle row. Luggage goes behind the last row, so space is smaller when every seat is used. Seat layout is indicative. Tell us your passengers and bags in the booking notes and we will confirm the right vehicle.</p>
+            <p class="fine">6 or 7 passengers plus driver. Layout is a guide.</p>
           </div></div></article>
 <article class="vehicle"><div class="media">
           <div class="photo"><img id="vimg-2" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjAwIj48ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMTY2IiByeD0iMTMwIiByeT0iNyIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjE4Ii8+PHBhdGggZD0iTTE2IDE1NEwxNiA5NFExNiA4MCAzMCA3OEwyMTQgNjhRMjQ2IDY2IDI2MCA4NkwyOTAgMTE4UTMwMCAxMjggMzAwIDE0MEwzMDAgMTU0UTMwMCAxNjAgMjk0IDE2MEwyMiAxNjBRMTYgMTYwIDE2IDE1NFoiIGZpbGw9IiNGNEY2RkEiIHN0cm9rZT0iIzlBQTNCNSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIyOCIgeT0iODQiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMiIgcng9IjMiIGZpbGw9IiM4RkI4RTgiIHN0cm9rZT0iIzlBQTNCNSIvPjxyZWN0IHg9IjcwIiB5PSI4NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzhGQjhFOCIgc3Ryb2tlPSIjOUFBM0I1Ii8+PHJlY3QgeD0iMTEyIiB5PSI4NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzhGQjhFOCIgc3Ryb2tlPSIjOUFBM0I1Ii8+PHJlY3QgeD0iMTU0IiB5PSI4NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzhGQjhFOCIgc3Ryb2tlPSIjOUFBM0I1Ii8+PHJlY3QgeD0iMTk2IiB5PSI4NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzhGQjhFOCIgc3Ryb2tlPSIjOUFBM0I1Ii8+PHBhdGggZD0iTTI0MiA3NlEyNTQgNzYgMjY0IDkwTDI4NCAxMTZMMjM4IDExNloiIGZpbGw9IiM4RkI4RTgiIHN0cm9rZT0iIzlBQTNCNSIvPjxwYXRoIGQ9Ik0xNiAxMzhIMzAwTDMwMCAxNDhIMTZaIiBmaWxsPSIjMEEzQUE4Ii8+PHJlY3QgeD0iMjkwIiB5PSIxMjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iI0ZGRDIzRiIvPjxyZWN0IHg9IjE2IiB5PSIxMjIiIHdpZHRoPSI2IiBoZWlnaHQ9IjkiIHJ4PSIyIiBmaWxsPSIjRTMyNjJFIi8+PHJlY3QgeD0iMjI2IiB5PSIxMjAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIzIiByeD0iMS41IiBmaWxsPSIjOUFBM0I1Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSIxNjAiIHI9IjIzIiBmaWxsPSIjRTRFOEYwIi8+PGNpcmNsZSBjeD0iNzIiIGN5PSIxNjAiIHI9IjIwIiBmaWxsPSIjMjAyMzJCIi8+PGNpcmNsZSBjeD0iNzIiIGN5PSIxNjAiIHI9IjExLjAiIGZpbGw9IiNDNUNCRDYiLz48Y2lyY2xlIGN4PSI3MiIgY3k9IjE2MCIgcj0iMy42IiBmaWxsPSIjMjAyMzJCIi8+PGNpcmNsZSBjeD0iMjQ0IiBjeT0iMTYwIiByPSIyMyIgZmlsbD0iI0U0RThGMCIvPjxjaXJjbGUgY3g9IjI0NCIgY3k9IjE2MCIgcj0iMjAiIGZpbGw9IiMyMDIzMkIiLz48Y2lyY2xlIGN4PSIyNDQiIGN5PSIxNjAiIHI9IjExLjAiIGZpbGw9IiNDNUNCRDYiLz48Y2lyY2xlIGN4PSIyNDQiIGN5PSIxNjAiIHI9IjMuNiIgZmlsbD0iIzIwMjMyQiIvPjwvc3ZnPg==" alt="Tempo Traveller"></div>
@@ -822,7 +850,7 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
           <button type="button" class="btn btn-ghost inside-btn" data-inside="inside-2" aria-expanded="false" aria-controls="inside-2">View inside and luggage</button>
           <div class="inside" id="inside-2" hidden>
             <div class="sm" data-fallback="1"></div>
-            <p class="fine">17 passengers plus driver shown. The 14 and 21 seat vans have fewer or more rows. Luggage goes at the rear or on a carrier. Seat layout is indicative. Tell us your passengers and bags in the booking notes and we will confirm the right vehicle.</p>
+            <p class="fine">14, 17 or 21 passengers plus driver. Layout is a guide.</p>
           </div></div></article>
 <article class="vehicle"><div class="media">
           <div class="photo contain"><img id="vimg-3" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjAwIj48ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMTcyIiByeD0iMTQ4IiByeT0iNyIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjE4Ii8+PHBhdGggZD0iTTggMTYwTDggNjhROCA1MiAyNiA1MkwyNzAgNTJRMjkyIDUyIDMwMCA3NEwzMTAgMTE4UTMxNCAxMzAgMzE0IDE0NEwzMTQgMTYwUTMxNCAxNjYgMzA4IDE2NkwxNCAxNjZROCAxNjYgOCAxNjBaIiBmaWxsPSIjRjRGNkZBIiBzdHJva2U9IiM5QUEzQjUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHJlY3QgeD0iMTgiIHk9IjYyIiB3aWR0aD0iMjYyIiBoZWlnaHQ9IjQ0IiByeD0iNCIgZmlsbD0iIzhGQjhFOCIgc3Ryb2tlPSIjOUFBM0I1Ii8+PHBhdGggZD0iTTYyIDYyVjEwNiIgc3Ryb2tlPSIjOUFBM0I1IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTA2IDYyVjEwNiIgc3Ryb2tlPSIjOUFBM0I1IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTUwIDYyVjEwNiIgc3Ryb2tlPSIjOUFBM0I1IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTk0IDYyVjEwNiIgc3Ryb2tlPSIjOUFBM0I1IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjM4IDYyVjEwNiIgc3Ryb2tlPSIjOUFBM0I1IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjg0IDYyUTI5NCA2MiAyOTggNzZMMzA2IDEwNkwyODQgMTA2WiIgZmlsbD0iIzhGQjhFOCIgc3Ryb2tlPSIjOUFBM0I1Ii8+PHJlY3QgeD0iMjM2IiB5PSI2NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5QUEzQjUiLz48cGF0aCBkPSJNOCAxNDBIMzE0TDMxNCAxNTBIOFoiIGZpbGw9IiMwQTNBQTgiLz48cmVjdCB4PSIzMDIiIHk9IjEyMiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjkiIHJ4PSIyIiBmaWxsPSIjRkZEMjNGIi8+PHJlY3QgeD0iOCIgeT0iMTIwIiB3aWR0aD0iNyIgaGVpZ2h0PSIxMCIgcng9IjIiIGZpbGw9IiNFMzI2MkUiLz48Y2lyY2xlIGN4PSI3NiIgY3k9IjE2NiIgcj0iMjYiIGZpbGw9IiNFNEU4RjAiLz48Y2lyY2xlIGN4PSI3NiIgY3k9IjE2NiIgcj0iMjMiIGZpbGw9IiMyMDIzMkIiLz48Y2lyY2xlIGN4PSI3NiIgY3k9IjE2NiIgcj0iMTIuNyIgZmlsbD0iI0M1Q0JENiIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iMTY2IiByPSI0LjEiIGZpbGw9IiMyMDIzMkIiLz48Y2lyY2xlIGN4PSIyNDQiIGN5PSIxNjYiIHI9IjI2IiBmaWxsPSIjRTRFOEYwIi8+PGNpcmNsZSBjeD0iMjQ0IiBjeT0iMTY2IiByPSIyMyIgZmlsbD0iIzIwMjMyQiIvPjxjaXJjbGUgY3g9IjI0NCIgY3k9IjE2NiIgcj0iMTIuNyIgZmlsbD0iI0M1Q0JENiIvPjxjaXJjbGUgY3g9IjI0NCIgY3k9IjE2NiIgcj0iNC4xIiBmaWxsPSIjMjAyMzJCIi8+PC9zdmc+" alt="White coach bus"></div>
@@ -830,7 +858,7 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
           <button type="button" class="btn btn-ghost inside-btn" data-inside="inside-3" aria-expanded="false" aria-controls="inside-3">View inside and luggage</button>
           <div class="inside" id="inside-3" hidden>
             <div class="sm" data-fallback="1"></div>
-            <p class="fine">25 passengers plus driver. Large bags go in the luggage bays under the floor. Seat layout is indicative. Tell us your passengers and bags in the booking notes and we will confirm the right vehicle.</p>
+            <p class="fine">25 passengers plus driver. Layout is a guide.</p>
           </div></div></article></div>
     </div>
   </section>
@@ -1436,27 +1464,50 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
     if (src) img.src = src.src;
   });
 
-  /* ---------- Seat map and luggage view (top view of each vehicle) ---------- */
+  /* ---------- Seat map and luggage view (realistic seats and boot) ---------- */
   (function () {
     var CFG = {
-      "inside-0": { cols: 3, vehicle: "Sedan (4+1)", rows: [["S", ".", "D"], ["S", "S", "S"]],
-        cav: [250, 112], bags: [["l", 12, 10, 76, 50], ["l", 98, 10, 76, 50], ["s", 184, 10, 54, 40], ["s", 184, 58, 54, 40]], free: [[12, 68, 162, 34]], cap: "2 large and 2 small bags" },
-      "inside-1": { cols: 3, vehicle: "XUV (6+1 / 7+1)", rows: [["S", ".", "D"], ["S", "S", "S"], ["S", "S", "S"]],
-        cav: [250, 112], bags: [["l", 12, 10, 68, 48], ["l", 88, 10, 68, 48], ["l", 164, 10, 74, 48], ["s", 12, 66, 52, 34], ["s", 72, 66, 52, 34]], free: [[134, 66, 104, 34]], cap: "3 large and 2 small bags" },
-      "inside-2": { cols: 4, vehicle: "Tempo Traveller (14+1 / 17+1 / 21+1)", rows: [["S", "S", ".", "D"], ["S", "S", ".", "S"], ["S", "S", ".", "S"], ["S", "S", ".", "S"], ["S", "S", ".", "S"], ["S", "S", ".", "S"]],
-        cav: [290, 112], bags: [["l", 10, 10, 60, 42], ["l", 78, 10, 60, 42], ["l", 146, 10, 60, 42], ["l", 214, 10, 66, 42], ["l", 10, 60, 60, 42], ["l", 78, 60, 60, 42], ["l", 146, 60, 60, 42], ["l", 214, 60, 66, 42]], free: [], cap: "Up to 8 large bags (rear space and carrier)" },
-      "inside-3": { cols: 5, vehicle: "Coach (25+1)", rows: [["S", ".", ".", ".", "D"], ["S", "S", ".", "S", "S"], ["S", "S", ".", "S", "S"], ["S", "S", ".", "S", "S"], ["S", "S", ".", "S", "S"], ["S", "S", ".", "S", "S"], ["S", "S", ".", "S", "S"]],
-        cav: [300, 112], bags: (function () { var a = [], i; for (i = 0; i < 6; i++) { a.push(["l", 10 + i * 48, 10, 40, 42]); a.push(["l", 10 + i * 48, 60, 40, 42]); } return a; })(), free: [], cap: "20+ large bags in under-floor bays" }
+      "inside-0": { cols: 3, sw: "3.5rem", vehicle: "Sedan (4+1)", rows: [["S", ".", "D"], ["S", "S", "S"]], cav: [250, 150], s: 1,
+        bags: [["L", 16, 0, 0], ["L", 78, 0, 1], ["M", 142, 0, 2], ["S", 18, 1, 3]], cap: "Space for about 4 bags." },
+      "inside-1": { cols: 3, sw: "3.5rem", vehicle: "XUV (6+1 / 7+1)", rows: [["S", ".", "D"], ["S", "S", "S"], ["S", "S", "S"]], cav: [250, 150], s: 1,
+        bags: [["L", 14, 0, 0], ["L", 72, 0, 1], ["L", 130, 0, 2], ["S", 190, 0, 3], ["D", 10, 1, 4]], cap: "Space for about 5 bags. Less when every seat is used." },
+      "inside-2": { cols: 4, sw: "2.9rem", vehicle: "Tempo Traveller (14+1 / 17+1 / 21+1)", rows: [["S", "S", ".", "D"], ["S", "S", ".", "S"], ["S", "S", ".", "S"], ["S", "S", ".", "S"], ["S", "S", ".", "S"], ["S", "S", ".", "S"]], cav: [320, 150], s: 1,
+        bags: [["L", 12, 0, 0], ["L", 70, 0, 1], ["L", 128, 0, 2], ["L", 186, 0, 3], ["M", 244, 0, 4], ["D", 8, 1, 5], ["D", 124, 1, 3]], cap: "Space for 8 or more bags, plus a roof carrier." },
+      "inside-3": { cols: 5, sw: "2.45rem", vehicle: "Coach (25+1)", rows: [["S", ".", ".", ".", "D"], ["S", "S", ".", "S", "S"], ["S", "S", ".", "S", "S"], ["S", "S", ".", "S", "S"], ["S", "S", ".", "S", "S"], ["S", "S", ".", "S", "S"], ["S", "S", "S", "S", "S"]], cav: [320, 150], s: 0.78,
+        bags: (function () { var a = [], i; for (i = 0; i < 6; i++) { a.push(["L", 12 + i * 50, 0, i]); a.push(["L", 12 + i * 50, 1, i + 2]); } return a; })(), cap: "20+ large bags in the under-floor bays." }
     };
-    var wheel = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v6.8M3.6 15.5l6.4-2.6M20.4 15.5l-6.4-2.6"/></svg>';
+    var COL = ["#C8102E", "#1747C0", "#2B2F3A", "#F2A900", "#1F8A5B", "#7B4BB5"];
+    var wheel = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v6.5M4 15l6-2.4M20 15l-6-2.4"/></svg>';
+    var SEAT = '<svg class="sv" viewBox="0 0 44 48" aria-hidden="true"><rect class="sb" x="2" y="4" width="8" height="30" rx="4"/><rect class="sb" x="34" y="4" width="8" height="30" rx="4"/><rect class="sc" x="8" y="2" width="28" height="26" rx="9"/><rect class="sk" x="6" y="24" width="32" height="20" rx="9"/><rect class="sh" x="14" y="31" width="16" height="9" rx="4.5"/><path class="st" d="M15 8v14M22 8v14M29 8v14"/></svg>';
     function tt(x) { return (window.JSD_T || String)(x); }
-    function bag(b) {
-      var t = b[0], x = b[1], y = b[2], w = b[3], h = b[4];
-      return '<g class="bg ' + t + '"><rect class="b" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="7"/>' +
-        '<rect class="hd" x="' + (x + w * 0.32) + '" y="' + (y + 4) + '" width="' + (w * 0.36) + '" height="7" rx="3"/>' +
-        '<line x1="' + (x + w * 0.22) + '" y1="' + (y + 15) + '" x2="' + (x + w * 0.22) + '" y2="' + (y + h - 8) + '"/>' +
-        '<line x1="' + (x + w * 0.78) + '" y1="' + (y + 15) + '" x2="' + (x + w * 0.78) + '" y2="' + (y + h - 8) + '"/>' +
-        '<circle cx="' + (x + 9) + '" cy="' + (y + h - 3) + '" r="2.6"/><circle cx="' + (x + w - 9) + '" cy="' + (y + h - 3) + '" r="2.6"/></g>';
+    function bag(uid, b, c, F) {
+      var t = b[0], s = c.s, W = { L: 56, M: 48, S: 40, D: 64 }[t] * s, H = { L: 80, M: 66, S: 42, D: 34 }[t] * s;
+      var x = b[1], base = F - (b[2] ? 80 * s : 0), y = base - H, col = COL[b[3] % COL.length], o = "";
+      if (t === "D") {
+        o = '<rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="' + (H * .42) + '" fill="' + col + '"/>' +
+          '<rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="' + (H * .42) + '" fill="url(#' + uid + ')"/>' +
+          '<path d="M' + (x + W * .28) + ' ' + y + 'q' + (W * .22) + ' -10 ' + (W * .44) + ' 0" fill="none" stroke="#15161c" stroke-width="3" stroke-linecap="round"/>' +
+          '<rect x="' + (x + W * .1) + '" y="' + (y + H * .52) + '" width="' + (W * .8) + '" height="' + (H * .3) + '" rx="4" fill="rgba(0,0,0,.18)"/>' +
+          '<line x1="' + (x + W * .5) + '" y1="' + y + '" x2="' + (x + W * .5) + '" y2="' + (y + H) + '" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>';
+        return '<g><ellipse cx="' + (x + W / 2) + '" cy="' + (base + 1) + '" rx="' + (W * .5) + '" ry="3" fill="rgba(0,0,0,.35)"/>' + o + '</g>';
+      }
+      o = '<ellipse cx="' + (x + W / 2) + '" cy="' + (base + 2) + '" rx="' + (W * .52) + '" ry="3.5" fill="rgba(0,0,0,.4)"/>' +
+        '<rect x="' + (x + W * .34) + '" y="' + (y - 4 * s) + '" width="' + (W * .32) + '" height="' + (6 * s) + '" rx="2.5" fill="#15161c"/>' +
+        '<rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="' + (7 * s) + '" fill="' + col + '"/>' +
+        '<rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="' + (7 * s) + '" fill="url(#' + uid + ')"/>';
+      [.3, .5, .7].forEach(function (k) { o += '<line x1="' + (x + W * k) + '" y1="' + (y + 9 * s) + '" x2="' + (x + W * k) + '" y2="' + (y + H - 9 * s) + '" stroke="rgba(0,0,0,.24)" stroke-width="' + (1.8 * s) + '"/>'; });
+      if (t === "S") o += '<rect x="' + (x + W * .16) + '" y="' + (y + H * .55) + '" width="' + (W * .68) + '" height="' + (H * .28) + '" rx="3" fill="rgba(0,0,0,.2)"/>';
+      o += '<circle cx="' + (x + 8 * s) + '" cy="' + (base + 1) + '" r="' + (3.6 * s) + '" fill="#15161c"/><circle cx="' + (x + W - 8 * s) + '" cy="' + (base + 1) + '" r="' + (3.6 * s) + '" fill="#15161c"/>';
+      return "<g>" + o + "</g>";
+    }
+    function boot(id, c) {
+      var uid = "sh" + id.slice(-1), cw = c.cav[0], ch = c.cav[1], F = ch - 12;
+      return '<svg class="boot" viewBox="0 0 ' + cw + " " + ch + '" role="img" aria-label="Luggage space, rear view"><defs><linearGradient id="' + uid + '" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>' +
+        '<rect x="1" y="1" width="' + (cw - 2) + '" height="' + (ch - 2) + '" rx="16" fill="#2c303c" stroke="#1a1d26" stroke-width="2"/>' +
+        '<rect x="8" y="8" width="' + (cw - 16) + '" height="' + (F - 8) + '" rx="10" fill="#3b4151"/>' +
+        '<rect x="8" y="' + F + '" width="' + (cw - 16) + '" height="' + (ch - F - 7) + '" rx="4" fill="#1f222c"/>' +
+        '<rect x="8" y="' + (F - 32) + '" width="20" height="32" rx="9" fill="#242833"/><rect x="' + (cw - 28) + '" y="' + (F - 32) + '" width="20" height="32" rx="9" fill="#242833"/>' +
+        c.bags.map(function (b) { return bag(uid, b, c, F); }).join("") + "</svg>";
     }
     Object.keys(CFG).forEach(function (id) {
       var panel = document.getElementById(id), c = CFG[id];
@@ -1467,26 +1518,22 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
       c.rows.forEach(function (row, r) {
         var n = 0, cells = "";
         row.forEach(function (k) {
-          if (k === "S") { n++; total++; cells += '<button type="button" class="seat" aria-pressed="false" aria-label="Row ' + letters[r] + ", seat " + n + '">' + total + "</button>"; }
-          else if (k === "D") cells += '<span class="seat drv" role="img" aria-label="Driver">' + wheel + "</span>";
+          if (k === "S") { n++; total++; cells += '<button type="button" class="seat" aria-pressed="false" aria-label="Row ' + letters[r] + ", seat " + n + '">' + SEAT + "<b>" + total + "</b></button>"; }
+          else if (k === "D") cells += '<span class="seat drv" role="img" aria-label="Driver">' + SEAT + '<i class="wh">' + wheel + "</i></span>";
           else cells += "<span></span>";
         });
-        grid += '<div class="srow"><span class="rl" aria-hidden="true">' + letters[r] + "</span>" + cells + "</div>";
+        grid += '<div class="srow">' + cells + "</div>";
       });
-      var cw = c.cav[0], ch = c.cav[1];
-      var svg = '<svg class="cargo" viewBox="0 0 ' + cw + " " + (ch + 18) + '" role="img" aria-label="Luggage space, top view"><rect class="cav" x="1" y="1" width="' + (cw - 2) + '" height="' + (ch - 2) + '" rx="12"/>' +
-        c.free.map(function (f) { return '<rect class="free" x="' + f[0] + '" y="' + f[1] + '" width="' + f[2] + '" height="' + f[3] + '" rx="6"/>'; }).join("") +
-        c.bags.map(bag).join("") + '<text x="' + (cw / 2) + '" y="' + (ch + 13) + '" text-anchor="middle">REAR</text></svg>';
       host.innerHTML =
         '<div class="sm-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="seats">Seats</button><button type="button" role="tab" aria-selected="false" data-tab="bags">Luggage</button></div>' +
-        '<div class="sm-pane" data-pane="seats"><div class="front"></div><p class="front-l">Front</p>' + grid +
+        '<div class="sm-pane" data-pane="seats"><div class="cabin"><span class="ws"></span><span class="dash"></span>' + grid + "</div>" +
           '<p class="key"><span><i></i>Available</span><span><i class="sel"></i>Selected</span><span><i class="dr"></i>Driver</span></p>' +
           '<p class="hint">Tap seats to choose how many passengers.</p>' +
           '<div class="sm-foot"><span class="sm-count" aria-live="polite"></span><a class="btn" href="#book" data-vehicle="' + c.vehicle + '">Add to booking</a></div></div>' +
-        '<div class="sm-pane" data-pane="bags" hidden><p class="front-l" style="margin-top:0">Boot space (top view)</p>' + svg +
-          '<p class="cap">' + c.cap + '</p><p class="key"><span><i class="lg"></i>Large bag</span><span><i class="sm2"></i>Small bag</span>' + (c.free.length ? '<span><i class="fr"></i>Free space</span>' : "") + "</p></div>";
+        '<div class="sm-pane" data-pane="bags" hidden><p class="front-l" style="margin-top:0">Boot space</p>' + boot(id, c) + '<p class="cap">' + c.cap + "</p></div>";
       host.removeAttribute("data-fallback");
       host.style.setProperty("--cols", String(c.cols));
+      host.style.setProperty("--sw", c.sw);
       var count = host.querySelector(".sm-count"), add = host.querySelector(".sm-foot .btn");
       function refresh() {
         var n = host.querySelectorAll('.seat[aria-pressed="true"]').length;
@@ -1506,7 +1553,8 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
     });
   })();
 
-  /* ---------- Inside view and luggage ---------- */
+  
+/* ---------- Inside view and luggage ---------- */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-inside]");
     if (!b) return;
