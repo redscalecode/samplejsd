@@ -1014,7 +1014,7 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
         <ul class="tp-sel" id="pkSel"></ul>
       </div>
     </div>
-    <div class="pk-foot"><button type="button" class="btn btn-gold" id="pkGo">Skip and continue</button></div>
+    <div class="pk-foot"><button type="button" class="btn btn-gold" id="pkGo">Book Now</button></div>
   </div>
 </div>
 <script>
@@ -1271,7 +1271,7 @@ body.book-up .fab { bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
       });
       $("pkN").textContent = String(sel.length);
       $("pkEmpty").hidden = sel.length > 0; $("pkClear").hidden = sel.length === 0;
-      $("pkGo").textContent = tt(sel.length ? "Continue to booking" : "Skip and continue");
+      $("pkGo").textContent = tt("Book Now");
     }
     panels.addEventListener("click", function (e) {
       var b = e.target.closest(".tp-card"); if (!b) return;
