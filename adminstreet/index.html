@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JSD Admin</title>
+<link rel="stylesheet" href="/adminstreet/admin.css">
+</head>
+<body>
+<main id="login" class="login" hidden>
+  <form id="loginForm" class="card" autocomplete="off">
+    <h1>JSD 24x7 Travels</h1>
+    <p class="muted">Admin panel</p>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p id="loginErr" class="err" hidden></p>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <h1>Bookings</h1>
+    <div class="top-r">
+      <span id="stamp" class="muted"></span>
+      <button class="btn ghost" id="refresh" type="button">Refresh</button>
+      <button class="btn ghost" id="csv" type="button">Download CSV</button>
+      <button class="btn ghost" id="logout" type="button">Log out</button>
+    </div>
+  </header>
+  <section class="stats" id="stats"></section>
+  <section class="filters">
+    <input id="q" type="search" placeholder="Search name, phone, place or ref" aria-label="Search">
+    <select id="st" aria-label="Status filter">
+      <option value="">All</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="done">Done</option><option value="cancelled">Cancelled</option>
+    </select>
+  </section>
+  <p id="msg" class="muted" role="status"></p>
+  <section id="list" class="list"></section>
+</div>
+<script src="/adminstreet/admin.js"></script>
+</body>
+</html>
